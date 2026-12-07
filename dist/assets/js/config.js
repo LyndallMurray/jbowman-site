@@ -22,7 +22,7 @@ window.JB_CONFIG = {
   formEndpoint: '/',
 
   /* OPTIONAL — profiles. Any left empty render as plain text, never dead links. */
-  social: { instagram: 'https://www.instagram.com/jbowman72/', imdb: '', linkedin: '' },
+  social: { instagram: 'https://www.instagram.com/jbowman.music', imdb: '', linkedin: '' },
 
   /* -------------------------------------------------------------------------
    * TRACK VIDEOS
