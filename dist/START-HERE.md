@@ -129,6 +129,17 @@ J Bowman Music's. Each submission carries:
 | `budget` | Under 10K / 10–15K / 15–20K / 20K plus (required) |
 | `updates` | `yes` if they opted in to release news, absent if not |
 
+Each lead is also copied into Arc Haus's **GoHighLevel** by
+`netlify/functions/submission-created.js`: the contact is matched by email
+(no duplicates), tagged `J Bowman Music`, `jbowman-website-lead`,
+`jbowman-budget-…`, `jbowman-enquiry-…` and, if they opted in,
+`jbowman-updates-optin`, with a note holding the full enquiry. It needs two
+environment variables in Netlify (Project configuration → Environment
+variables): `GHL_TOKEN`, a GoHighLevel Private Integration token with
+`contacts.write`, and `GHL_LOCATION_ID`. Until both are set the function does
+nothing and leads stay in Netlify Forms only. Failures show in Netlify →
+Logs → Functions; the Netlify copy and email are kept either way.
+
 So his leads can always be filtered, exported (Forms → enquiry → Download as
 CSV) or handed over without touching anyone else's. Only contacts with
 `updates = yes` may be added to a mailing list. Requests to see, correct or

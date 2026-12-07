@@ -8,6 +8,12 @@
   # No command. Adding one would make Netlify look for a package.json that
   # does not exist and fail the deploy.
 
+# netlify/functions/submission-created.js copies each enquiry into Arc Haus's
+# GoHighLevel as a J Bowman Music contact. It needs no dependencies; see the
+# file for the two environment variables it reads.
+[functions]
+  directory = "netlify/functions"
+
 # ---------------------------------------------------------------------------
 # One URL per page
 #
