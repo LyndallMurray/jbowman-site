@@ -355,3 +355,15 @@
 .s-credit__note a { text-decoration: underline; text-underline-offset: 0.25em; color: var(--accent-on-ink); }
 .band--bone .s-credit__note a { color: var(--accent-on-bone); }
 .s-credit__out { margin-top: 0.35rem; }
+
+/* --- Footer: sitemap, follow, representation ----------------------------- */
+
+.s-foot__grid { align-items: flex-start; }
+.s-foot__col { display: flex; flex-direction: column; gap: 1rem; }
+.s-foot__label { font-size: var(--meta-size); font-weight: 500; letter-spacing: var(--meta-track); text-transform: uppercase; color: var(--accent-on-ink); }
+ul.s-foot__nav { list-style: none; margin: 0; padding: 0; }
+.s-foot__rep { display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem; color: rgba(241,236,225,0.62); transition: color var(--quick) var(--ease); }
+.s-foot__rep:hover, .s-foot__rep:focus-visible { color: var(--bone); }
+.s-foot__rep-logo { display: block; width: 7.5rem; height: auto; }
+.s-foot__rep-text { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+.s-foot__rep-text strong { font-weight: 600; color: var(--bone); }
