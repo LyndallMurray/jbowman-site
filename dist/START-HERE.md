@@ -114,6 +114,26 @@ notification recipient. Anywhere else, the form falls back to opening the
 visitor's email app with the enquiry pre-filled — it still works, it just
 depends on them having mail set up.
 
+### Leads belong to J Bowman Music
+
+The form doubles as the site's lead capture. Arc Haus Agency stores the
+submissions (Netlify Forms on Arc Haus's Netlify team), but every lead is
+J Bowman Music's. Each submission carries:
+
+| Field | Value |
+| --- | --- |
+| `lead_owner` | `J Bowman Music` |
+| `lead_managed_by` | `Arc Haus Agency` |
+| `lead_source` | `jbowmanmusic.com/connect` |
+| `lead_source_detail` | referrer and any `utm_` parameters |
+| `budget` | Under 10K / 10–15K / 15–20K / 20K plus (required) |
+| `updates` | `yes` if they opted in to release news, absent if not |
+
+So his leads can always be filtered, exported (Forms → enquiry → Download as
+CSV) or handed over without touching anyone else's. Only contacts with
+`updates = yes` may be added to a mailing list. Requests to see, correct or
+delete data go to hello@archausagency.com, as the notice under the form says.
+
 ---
 
 ## Tools

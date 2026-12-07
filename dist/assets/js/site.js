@@ -108,6 +108,20 @@
   var form = document.getElementById('enquiry');
   if (!form) return;
 
+  /* Where this lead came from: referrer plus any utm_ parameters, kept with
+   * the submission so J Bowman Music can see which channels bring enquiries. */
+  var detail = form.querySelector('[name="lead_source_detail"]');
+  if (detail) {
+    var bits = [];
+    try {
+      new URLSearchParams(window.location.search).forEach(function (v, k) {
+        if (/^utm_/.test(k)) bits.push(k + '=' + v);
+      });
+    } catch (err) {}
+    if (document.referrer && document.referrer.indexOf(location.host) === -1) bits.push('referrer=' + document.referrer);
+    detail.defaultValue = detail.value = bits.join('; ').slice(0, 500);
+  }
+
   var status = form.querySelector('.form__status');
   var submit = form.querySelector('button[type="submit"]');
   var say = function (msg, tone) { status.textContent = msg; status.setAttribute('data-tone', tone || 'info'); };
@@ -139,7 +153,9 @@
 
   var mailto = function (d) {
     var body = ['Name: ' + d.name, 'Email: ' + d.email, 'Company: ' + (d.company || '—'),
-                'Type of enquiry: ' + (d.enquiryType || '—'), '', d.project || ''].join('\n');
+                'Type of enquiry: ' + (d.enquiryType || '—'), 'Budget: ' + (d.budget || '—'),
+                'Updates opt-in: ' + (d.updates ? 'yes' : 'no'), 'Lead owner: ' + (d.lead_owner || 'J Bowman Music'),
+                '', d.project || ''].join('\n');
     return 'mailto:' + CFG.contactEmail +
       '?subject=' + encodeURIComponent('Enquiry — ' + (d.enquiryType || 'General') + ' — ' + d.name) +
       '&body=' + encodeURIComponent(body);

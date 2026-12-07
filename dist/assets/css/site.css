@@ -146,6 +146,12 @@
 .form__status[data-tone="error"] { color: var(--accent-on-ink); }
 .band--bone .form__status { color: rgba(11,10,12,0.72); }
 .band--bone .form__status[data-tone="error"] { color: var(--accent-on-bone); }
+.field--check { flex-direction: row; align-items: flex-start; gap: 0.8rem; }
+.field--check input { width: 1.05rem; height: 1.05rem; margin: 0.15rem 0 0; flex: none; accent-color: var(--plum); }
+.field--check label { font-size: 0.8rem; font-weight: 300; letter-spacing: 0.02em; text-transform: none; line-height: 1.6; }
+.form__privacy { grid-column: 1 / -1; font-size: 0.72rem; line-height: 1.7; color: rgba(241,236,225,0.68); max-width: 60rem; }
+.band--bone .form__privacy { color: rgba(11,10,12,0.66); }
+.form__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* --- Footer --------------------------------------------------------------- */

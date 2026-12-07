@@ -77,6 +77,15 @@
     <form class="s-form reveal" id="enquiry" name="enquiry" method="POST"
           data-netlify="true" data-netlify-honeypot="website" novalidate>
       <input type="hidden" name="form-name" value="enquiry">
+      <!-- Lead tagging. Every submission is stored in Arc Haus Agency's Netlify
+           account, but the lead belongs to J Bowman Music: these fields travel
+           with each submission so his leads can always be filtered, exported
+           or handed over on their own. site.js fills lead_source_detail with
+           the referrer and any utm_ parameters. -->
+      <input type="hidden" name="lead_owner" value="J Bowman Music">
+      <input type="hidden" name="lead_managed_by" value="Arc Haus Agency">
+      <input type="hidden" name="lead_source" value="jbowmanmusic.com/connect">
+      <input type="hidden" name="lead_source_detail" value="">
       <!-- Spam trap: hidden from people, tempting to bots. -->
       <div class="hp" aria-hidden="true">
         <label for="website">Website</label>
@@ -116,11 +125,30 @@
         <p class="field__error" id="enquiryType-error"></p>
       </div>
 
+      <div class="field">
+        <label for="budget">Budget <span class="req" aria-hidden="true">*</span></label>
+        <select id="budget" name="budget" required aria-describedby="budget-error">
+          <option value="">Select…</option>
+          <option>Under 10K</option>
+          <option>10–15K</option>
+          <option>15–20K</option>
+          <option>20K plus</option>
+        </select>
+        <p class="field__error" id="budget-error" role="alert"></p>
+      </div>
+
       <div class="field field--full">
         <label for="project">Tell Us About the Project <span class="req" aria-hidden="true">*</span></label>
         <textarea id="project" name="project" rows="5" required aria-describedby="project-error"></textarea>
         <p class="field__error" id="project-error" role="alert"></p>
       </div>
+
+      <div class="field field--full field--check">
+        <input type="checkbox" id="updates" name="updates" value="yes">
+        <label for="updates">Keep me posted on J Bowman releases, projects and news. Optional, and you can unsubscribe at any time.</label>
+      </div>
+
+      <p class="form__privacy field--full">Your details are collected for and owned by J Bowman Music. They are held by Arc Haus Agency, J Bowman’s management, only to reply to this enquiry and, if you ticked the box above, to send occasional updates. They are never sold or shared with anyone else. To see, correct or delete your details, email <a href="mailto:hello@archausagency.com?subject=J%20Bowman%20Music%20%E2%80%94%20data%20request">hello@archausagency.com</a>.</p>
 
       <div class="form__actions">
         <button type="submit" class="btn btn--primary">Send Enquiry</button>
